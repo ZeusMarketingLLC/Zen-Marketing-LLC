@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
@@ -20,6 +20,7 @@ import lightLogo from "../../assets/zen-logo-light.png";
 import darkLogo from "../../assets/zen-logo-dark.png";
 import { useTheme } from "../../context/ThemeContext";
 
+const MotionLink = motion.create(Link);
 const links = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
@@ -73,8 +74,8 @@ function NavLink({ label, href, active, onClick }) {
   const { theme } = useTheme();
 
   return (
-    <motion.a
-      href={href}
+    <MotionLink
+      to={href}
       onClick={onClick}
       whileTap={{ scale: 0.96 }}
       className={`
@@ -139,7 +140,7 @@ function NavLink({ label, href, active, onClick }) {
       >
         {label}
       </span>
-    </motion.a>
+    </MotionLink>
   );
 }
 
@@ -176,8 +177,8 @@ function ServiceMegaMenu({ onClose }) {
               const Icon = service.icon;
 
               return (
-                <motion.a
-                  href={service.href}
+                <MotionLink
+                  to={service.href}
                   key={service.title}
                   onClick={onClose}
                   initial={{ opacity: 0, y: 12 }}
@@ -212,7 +213,7 @@ function ServiceMegaMenu({ onClose }) {
                       {service.description}
                     </p>
                   </div>
-                </motion.a>
+                </MotionLink>
               );
             })}
           </div>
@@ -425,8 +426,8 @@ export default function Header() {
             `}
           >
             {/* Logo */}
-            <a
-              href="/"
+            <Link
+              to="/"
               className="
                 group relative z-10 flex shrink-0
                 items-center gap-3
@@ -451,7 +452,7 @@ export default function Header() {
                   `}
                 />
               </div>
-            </a>
+            </Link>
 
             {/* Desktop Navigation */}
             <nav
@@ -524,8 +525,8 @@ export default function Header() {
             <div className="flex items-center gap-2 lg:gap-3">
               <ThemeToggle />
 
-              <motion.a
-                href="/contact"
+              <MotionLink
+                to="/contact"
                 whileHover={reducedMotion ? {} : { scale: 1.035, y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 className="
@@ -546,7 +547,7 @@ export default function Header() {
                     transition-transform duration-500
                     group-hover:translate-y-0
                   "
-                />
+                /> 
 
                 <span className="relative z-10">Let's Talk</span>
 
@@ -559,7 +560,7 @@ export default function Header() {
                     group-hover:-translate-y-0.5
                   "
                 />
-              </motion.a>
+              </MotionLink>
 
               <button
                 type="button"
@@ -742,9 +743,9 @@ export default function Header() {
                                   const Icon = service.icon;
 
                                   return (
-                                    <a
+                                    <Link
                                       key={service.title}
-                                      href={service.href}
+                                      to="/services"
                                       onClick={closeAll}
                                       className="
                           flex items-center gap-4
@@ -779,7 +780,7 @@ export default function Header() {
                                         size={18}
                                         className="shrink-0 text-[var(--zen-gold)]"
                                       />
-                                    </a>
+                                    </Link>
                                   );
                                 })}
 
@@ -804,8 +805,8 @@ export default function Header() {
                         </AnimatePresence>
                       </>
                     ) : (
-                      <motion.a
-                        href={link.href}
+                      <MotionLink
+                        to={link.href}
                         onClick={closeAll}
                         initial={{ opacity: 0, y: 28 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -836,7 +837,7 @@ export default function Header() {
               group-hover:rotate-45
             "
                         />
-                      </motion.a>
+                      </MotionLink>
                     )}
                   </div>
                 ))}

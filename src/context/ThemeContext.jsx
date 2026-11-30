@@ -9,7 +9,7 @@ function getInitialTheme() {
     return savedTheme;
   }
 
-  return "dark";
+  return "light";
 }
 
 export function ThemeProvider({ children }) {

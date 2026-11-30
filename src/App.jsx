@@ -9,12 +9,14 @@ import Services from "./pages/Services";
 import Portfolio from "./pages/Portfolio";
 import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
+import ScrollToTop from "./components/ui/ScrollToTop";
 
 function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
+      <ScrollToTop />
 
+      <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
         {/* Global Header */}
         <Header />
 
@@ -27,7 +29,6 @@ function App() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
-
       </div>
     </BrowserRouter>
   );
