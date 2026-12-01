@@ -1,4 +1,3 @@
-
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
@@ -173,9 +172,7 @@ export default function Home() {
                 xl:text-[65px]
               "
             >
-              <span className="block">
-                Your Growth.
-              </span>
+              <span className="block">Your Growth.</span>
 
               <span
                 className="
@@ -200,8 +197,7 @@ export default function Home() {
                 lg:mx-0
               "
             >
-              SEO, paid advertising, and websites
-              that help businesses grow.
+              SEO, paid advertising, and websites that help businesses grow.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -209,8 +205,11 @@ export default function Home() {
               {...fadeUp(0.37)}
               className="
                 mt-9 flex
-                flex-wrap items-center
-                justify-center gap-4
+                w-full flex-nowrap
+                items-center
+                justify-center
+                gap-2
+                sm:gap-4
                 lg:justify-start
               "
             >
@@ -218,6 +217,7 @@ export default function Home() {
               <Link
                 to="/contact"
                 className="
+                whitespace-nowrap
                   group inline-flex
                   min-h-12 items-center
                   justify-center gap-5
@@ -236,10 +236,16 @@ export default function Home() {
                   focus-visible:outline-[var(--zen-gold)]
                   dark:bg-[var(--zen-gold)]
                   dark:text-[#111111]
+                  min-w-0 flex-1
+                  gap-2 px-3
+                  text-[11px]
+                  sm:flex-none
+                  sm:gap-5
+                  sm:px-7
+                  sm:text-[14px]
                 "
               >
                 Start Your Project
-
                 <ArrowRight
                   size={18}
                   aria-hidden="true"
@@ -255,6 +261,7 @@ export default function Home() {
               <Link
                 to="/services"
                 className="
+                whitespace-nowrap
                   group inline-flex
                   min-h-12 items-center
                   justify-center gap-4
@@ -271,10 +278,16 @@ export default function Home() {
                   focus-visible:outline-2
                   focus-visible:outline-offset-4
                   focus-visible:outline-[var(--zen-gold)]
+                  min-w-0 flex-1
+                  gap-2 px-3
+                  text-[11px]
+                  sm:flex-none
+                  sm:gap-5
+                  sm:px-7
+                  sm:text-[14px]
                 "
               >
                 Explore Services
-
                 <ArrowUpRight
                   size={17}
                   aria-hidden="true"
@@ -292,9 +305,15 @@ export default function Home() {
             <motion.div
               {...fadeUp(0.47)}
               className="
-                mt-12 flex
-                flex-wrap items-center
-                justify-center gap-3
+                mt-10 grid
+                w-full grid-cols-3
+                items-center
+                gap-1.5
+                sm:mt-12
+                sm:flex
+                sm:flex-wrap
+                sm:justify-center
+                sm:gap-3
                 lg:justify-start
               "
             >
@@ -302,24 +321,35 @@ export default function Home() {
                 <span
                   key={label}
                   className="
-                    inline-flex items-center
-                    gap-2.5 rounded-full
+                    inline-flex
+                    min-w-0 items-center
+                    justify-center
+                    gap-1
+                    whitespace-nowrap
+                    rounded-full
                     border border-[var(--border-color)]
                     bg-[var(--surface)]
-                    px-4 py-2.5
-                    text-[12px] font-medium
+                    px-1.5 py-2
+                    text-[9px]
+                    font-medium
                     text-[var(--foreground)]
-                    transition-all duration-300
+                    transition-colors duration-300
                     hover:border-[var(--zen-gold)]
                     hover:bg-[var(--zen-gold-soft)]
+                    sm:gap-2.5
+                    sm:px-4
+                    sm:py-2.5
                     sm:text-[13px]
                   "
                 >
                   <Icon
-                    size={17}
+                    size={14}
                     aria-hidden="true"
                     className="
-                      text-[var(--zen-gold)]
+                    shrink-0
+                    text-[var(--zen-gold)]
+                    sm:h-[17px]
+                    sm:w-[17px]
                     "
                   />
 
@@ -364,12 +394,7 @@ export default function Home() {
                 CUSTOM SVG IMAGE MASK
             ======================================== */}
 
-            <svg
-              width="0"
-              height="0"
-              aria-hidden="true"
-              className="absolute"
-            >
+            <svg width="0" height="0" aria-hidden="true" className="absolute">
               <defs>
                 <clipPath
                   id="zen-hero-image-shape"
@@ -411,67 +436,67 @@ export default function Home() {
             />
 
             {/* ========================================
-    PREMIUM GOLD DECORATIVE LINE
-======================================== */}
+                PREMIUM GOLD DECORATIVE LINE
+            ======================================== */}
 
-<svg
-  aria-hidden="true"
-  viewBox="0 0 640 640"
-  preserveAspectRatio="none"
-  className="
-    pointer-events-none
-    absolute
-    -right-[60px]
-    -top-[22px]
-    z-0
-    h-[calc(100%+44px)]
-    w-[calc(100%+26px)]
-    overflow-visible
-    text-[var(--zen-gold)]
-    // hidden lg:block
-  "
->
-  {/* Top Curve */}
-  <path
-    d="
-      M 380 20
-      H 535
-      C 585 20 612 50 612 105
-      V 160
-    "
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  />
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 640 640"
+              preserveAspectRatio="none"
+              className="
+              pointer-events-none
+              absolute
+              -right-[60px]
+              -top-[22px]
+              z-0
+              h-[calc(100%+44px)]
+              w-[calc(100%+26px)]
+              overflow-visible
+              text-[var(--zen-gold)]
+              // hidden lg:block
+            "
+            >
+              {/* Top Curve */}
+              <path
+                d="
+                  M 380 20
+                  H 535
+                  C 585 20 612 50 612 105
+                  V 160
+                "
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
 
-  {/* Bottom Curve */}
-  <path
-    d="
-      M 612 485
-      V 535
-      C 612 588 590 610 535 610
-      H 455
-      C 425 610 420 600 420 575
-    "
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  />
-</svg>
+              {/* Bottom Curve */}
+              <path
+                d="
+                M 612 485
+                V 535
+                C 612 588 590 610 535 610
+                H 455
+                C 425 610 420 600 420 575
+              "
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
 
-{/* ========================================
+            {/* ========================================
     MOBILE GOLD DECORATIVE CURVES
 ======================================== */}
 
-<svg
-  aria-hidden="true"
-  viewBox="0 0 400 440"
-  preserveAspectRatio="none"
-  className="
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 400 440"
+              preserveAspectRatio="none"
+              className="
     pointer-events-none
     absolute
     inset-0
@@ -483,38 +508,38 @@ export default function Home() {
     text-[var(--zen-gold)]
     lg:hidden
   "
->
- {/* Mobile Top Curve */}
-<path
-  d="
+            >
+              {/* Mobile Top Curve */}
+              <path
+                d="
     M 210 15
     H 325
     Q 385 15 385 75
     V 75
   "
-  fill="none"
-  stroke="currentColor"
-  strokeWidth="1.8"
-  strokeLinecap="round"
-  strokeLinejoin="round"
-/>
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
 
-{/* Mobile Bottom Curve */}
-<path
-  d="
+              {/* Mobile Bottom Curve */}
+              <path
+                d="
     M 385 375
     V 385
     Q 385 405 345 405
     H 260
     Q 245 405 245 385
   "
-  fill="none"
-  stroke="currentColor"
-  strokeWidth="1.8"
-  strokeLinecap="round"
-  strokeLinejoin="round"
-/>
-</svg>
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
 
             {/* Additional Soft Gold Panel */}
             <div
@@ -543,10 +568,8 @@ export default function Home() {
             >
               <div
                 style={{
-                  clipPath:
-                    "url(#zen-hero-image-shape)",
-                  WebkitClipPath:
-                    "url(#zen-hero-image-shape)",
+                  clipPath: "url(#zen-hero-image-shape)",
+                  WebkitClipPath: "url(#zen-hero-image-shape)",
                 }}
                 className="
                   relative
@@ -598,9 +621,9 @@ export default function Home() {
     VERTICAL DECORATIVE TEXT
 ======================================== */}
 
-<div
-  aria-hidden="true"
-  className="
+            <div
+              aria-hidden="true"
+              className="
     pointer-events-none
   absolute
   right-0
@@ -618,9 +641,9 @@ export default function Home() {
   text-[var(--zen-gold)]
   [writing-mode:vertical-rl]
   "
->
-  Strategy / Creative / Performance
-</div>
+            >
+              Strategy / Creative / Performance
+            </div>
           </motion.div>
         </div>
       </section>
@@ -631,13 +654,11 @@ export default function Home() {
 
       {/* Future Section */}
 
-
       {/* ========================================
           03. ABOUT ZEN MARKETING
       ======================================== */}
 
       {/* Future Section */}
-
 
       {/* ========================================
           04. OUR SERVICES
@@ -645,13 +666,11 @@ export default function Home() {
 
       {/* Future Section */}
 
-
       {/* ========================================
           05. WHY CHOOSE ZEN MARKETING
       ======================================== */}
 
       {/* Future Section */}
-
 
       {/* ========================================
           06. OUR WORK / PORTFOLIO
@@ -659,13 +678,11 @@ export default function Home() {
 
       {/* Future Section */}
 
-
       {/* ========================================
           07. OUR PROCESS
       ======================================== */}
 
       {/* Future Section */}
-
 
       {/* ========================================
           08. RESULTS / CASE STUDIES
@@ -673,13 +690,11 @@ export default function Home() {
 
       {/* Future Section */}
 
-
       {/* ========================================
           09. CLIENT TESTIMONIALS
       ======================================== */}
 
       {/* Future Section */}
-
 
       {/* ========================================
           10. FAQ SECTION
@@ -687,13 +702,11 @@ export default function Home() {
 
       {/* Future Section */}
 
-
       {/* ========================================
           11. FINAL CALL TO ACTION
       ======================================== */}
 
       {/* Future Section */}
-
     </main>
   );
 }
