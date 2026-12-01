@@ -11,6 +11,7 @@ import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
 import ScrollToTop from "./components/ui/ScrollToTop";
 import Footer from "./components/layout/Footer";
+import FloatingButtons from "./components/ui/FloatingButtons";
 
 function App() {
   return (
@@ -32,7 +33,8 @@ function App() {
         </Routes>
 
         {/* Global Footer */}
-        <Footer />  
+        <Footer />
+        <FloatingButtons />
       </div>
     </BrowserRouter>
   );

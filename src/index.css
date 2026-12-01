@@ -105,3 +105,25 @@ select {
     transition: none;
   }
 }
+
+/* ========================================
+   GLOBAL SECTION SPACING
+======================================== */
+
+.zen-section {
+  padding-block: 32px;
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+  .zen-section {
+    padding-block: 40px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .zen-section {
+    padding-block: 48px;
+  }
+}
