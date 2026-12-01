@@ -10,6 +10,7 @@ import Portfolio from "./pages/Portfolio";
 import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
 import ScrollToTop from "./components/ui/ScrollToTop";
+import Footer from "./components/layout/Footer";
 
 function App() {
   return (
@@ -29,6 +30,9 @@ function App() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
+
+        {/* Global Footer */}
+        <Footer />  
       </div>
     </BrowserRouter>
   );

@@ -1,10 +1,24 @@
-
 @import "tailwindcss";
 
-/* Enable manual dark mode using .dark class */
+/* ========================================
+   ZEN MARKETING LLC
+   GLOBAL TYPOGRAPHY
+======================================== */
+
+@theme {
+  --font-sans: "Jost", sans-serif;
+}
+
+/* ========================================
+   DARK MODE CONFIGURATION
+======================================== */
+
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Zen Marketing Theme Colors */
+/* ========================================
+   LIGHT THEME COLORS
+======================================== */
+
 :root {
   color-scheme: light;
 
@@ -14,9 +28,15 @@
   --border-color: #e5e7eb;
   --muted: #64748b;
   --primary: #7c3aed;
+
+  /* Zen Gold */
   --zen-gold: #a98743;
   --zen-gold-soft: rgba(185, 151, 79, 0.12);
 }
+
+/* ========================================
+   DARK THEME COLORS
+======================================== */
 
 :root.dark {
   color-scheme: dark;
@@ -27,11 +47,25 @@
   --border-color: #272735;
   --muted: #a1a1b5;
   --primary: #a855f7;
+
+  /* Zen Gold */
   --zen-gold: #d8b96c;
   --zen-gold-soft: rgba(216, 185, 108, 0.14);
 }
 
-/* Global Styles */
+/* ========================================
+   GLOBAL HTML SETTINGS
+======================================== */
+
+html {
+  font-family: "Jost", sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* ========================================
+   GLOBAL BODY STYLES
+======================================== */
+
 body {
   margin: 0;
   min-width: 320px;
@@ -40,15 +74,33 @@ body {
   background-color: var(--background);
   color: var(--foreground);
 
-  font-family: "Inter", sans-serif;
+  font-family: "Jost", sans-serif;
 
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
 }
 
-/* Accessibility */
+/* ========================================
+   FORM ELEMENT TYPOGRAPHY
+======================================== */
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   body {
     transition: none;
   }

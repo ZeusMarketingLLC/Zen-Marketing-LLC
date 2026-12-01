@@ -34,37 +34,37 @@ const services = [
     title: "Search Engine Optimization",
     description: "Get found by the customers searching for you.",
     icon: Search,
-    href: "#seo",
+    href: "/services",
   },
   {
     title: "Google Ads Management",
     description: "Turn paid search into qualified opportunities.",
     icon: Megaphone,
-    href: "#google-ads",
+    href: "/services",
   },
   {
     title: "Social Media Marketing",
     description: "Build a stronger presence across social platforms.",
     icon: Megaphone,
-    href: "#social-media",
+    href: "/services",
   },
   {
     title: "Website Development",
     description: "Websites built for speed, clarity and conversion.",
     icon: Monitor,
-    href: "#web-development",
+    href: "/services",
   },
   {
     title: "Local SEO",
     description: "Reach more customers in your service areas.",
     icon: MapPin,
-    href: "#local-seo",
+    href: "/services",
   },
   {
     title: "Digital Strategy",
     description: "A clear plan connecting your marketing channels.",
     icon: Globe2,
-    href: "#strategy",
+    href: "/services",
   },
 ];
 
@@ -76,6 +76,7 @@ function NavLink({ label, href, active, onClick }) {
   return (
     <MotionLink
       to={href}
+      aria-current={active ? "page" : undefined}
       onClick={onClick}
       whileTap={{ scale: 0.96 }}
       className={`
@@ -205,11 +206,11 @@ function ServiceMegaMenu({ onClose }) {
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-bold text-[var(--foreground)]">
+                    <h3 className="text-[13px] font-semibold text-[var(--foreground)]">
                       {service.title}
                     </h3>
 
-                    <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
+                    <p className="mt-1 text-[12px] leading-5 text-[var(--muted)]">
                       {service.description}
                     </p>
                   </div>
@@ -238,7 +239,7 @@ function ServiceMegaMenu({ onClose }) {
               Zen Marketing Services
             </span>
 
-            <h3 className="mt-8 text-3xl font-extrabold leading-tight">
+            <h3 className="mt-8 text-[22px] font-semibold leading-tight">
               Smart Strategies.
               <span className="block text-[#D8B96C]">Stronger Growth.</span>
             </h3>
@@ -251,22 +252,22 @@ function ServiceMegaMenu({ onClose }) {
           </div>
 
           {/* View All Services Link */}
-          <motion.a
-            href="/services"
+          <MotionLink
+            to="/services"
             onClick={onClose}
             whileHover={{ x: 4 }}
             className="
       relative z-10 mt-10
       flex items-center justify-between
       border-t border-white/20 pt-5
-      text-sm font-semibold text-white
+      text-[13px] font-semibold text-white
       transition-colors duration-300
       hover:text-[#D8B96C]
     "
           >
             View All Services
             <ArrowUpRight size={19} />
-          </motion.a>
+          </MotionLink>
         </div>
       </div>
     </motion.div>
@@ -323,7 +324,7 @@ export default function Header() {
     const handleOutside = (event) => {
       const clickedInsideHeader = headerRef.current?.contains(event.target);
 
-      const clickedInsideMobileMenu = event.target.closest(
+      const clickedInsideMobileMenu = event.target?.closest?.(
         "#zen-mobile-navigation",
       );
 
@@ -355,6 +356,7 @@ export default function Header() {
   };
 
   const closeAll = () => {
+    clearTimeout(closeTimer.current);
     setMobileOpen(false);
     setServicesOpen(false);
   };
@@ -485,7 +487,6 @@ export default function Header() {
                   onClick={() => {
                     setServicesOpen((value) => !value);
                   }}
-                  onFocus={openServices}
                   aria-expanded={servicesOpen}
                   aria-controls="zen-services-menu"
                   className={`
@@ -494,8 +495,10 @@ export default function Header() {
       px-5 text-sm font-semibold
       transition-all duration-300
       ${
-        servicesOpen
-          ? "bg-[#171717] text-white"
+        servicesOpen || active === "/services"
+          ? theme === "dark"
+            ? "bg-[var(--zen-gold)] text-[#171717]"
+            : "bg-[#171717] text-white"
           : "text-[var(--foreground)] hover:bg-[var(--zen-gold-soft)]"
       }
     `}
@@ -547,7 +550,7 @@ export default function Header() {
                     transition-transform duration-500
                     group-hover:translate-y-0
                   "
-                /> 
+                />
 
                 <span className="relative z-10">Let's Talk</span>
 
@@ -642,48 +645,6 @@ export default function Header() {
                 Discover Zen Marketing
               </p>
 
-              {/* <div className="flex flex-col">
-                {[
-                  ...links.slice(0, 2),
-                  { label: "Services", href: "#services" },
-                  ...links.slice(2),
-                ].map((link, index) => (
-                  <motion.a
-                    key={link.label}
-                    href={link.href}
-                    onClick={closeAll}
-                    initial={{ opacity: 0, y: 28 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      delay: index * 0.055,
-                      duration: 0.42,
-                      ease,
-                    }}
-                    className="
-                      group flex items-center
-                      justify-between border-b
-                      border-[var(--border-color)]
-                      py-4 text-3xl font-extrabold
-                      tracking-tight
-                      text-[var(--foreground)]
-                      transition-colors
-                      hover:text-[var(--zen-gold)]
-                      sm:text-4xl
-                    "
-                  >
-                    {link.label}
-
-                    <ArrowUpRight
-                      size={22}
-                      className="
-                        text-[var(--zen-gold)]
-                        transition-transform
-                        group-hover:rotate-45
-                      "
-                    />
-                  </motion.a>
-                ))}
-              </div> */}
               <div className="flex flex-col">
                 {[
                   ...links.slice(0, 2),
@@ -710,11 +671,11 @@ export default function Header() {
               flex w-full cursor-pointer
               items-center justify-between
               border-b border-[var(--border-color)]
-              py-4 text-left text-3xl font-extrabold
+              py-4 text-left text-[17px] font-semibold
               tracking-tight text-[var(--foreground)]
               transition-colors
               hover:text-[var(--zen-gold)]
-              sm:text-4xl
+              sm:text-[19px]
             "
                         >
                           Services
@@ -767,11 +728,11 @@ export default function Header() {
                                       </span>
 
                                       <div className="min-w-0 flex-1">
-                                        <h4 className="text-sm font-bold text-[var(--foreground)]">
+                                        <h4 className="text-[13px] font-semibold text-[var(--foreground)]">
                                           {service.title}
                                         </h4>
 
-                                        <p className="mt-1 text-xs text-[var(--muted)]">
+                                        <p className="mt-1 text-[12px] leading-5 text-[var(--muted)]">
                                           {service.description}
                                         </p>
                                       </div>
@@ -785,20 +746,20 @@ export default function Header() {
                                 })}
 
                                 {/* All Services Link */}
-                                <a
-                                  href="/services"
+                                <Link
+                                  to="/services"
                                   onClick={closeAll}
                                   className="
                       mt-3 flex items-center justify-between
                       rounded-xl px-4 py-3
-                      text-sm font-bold
+                      text-[13px] font-semibold
                       text-[var(--zen-gold)]
                       hover:bg-[var(--zen-gold-soft)]
                     "
                                 >
                                   View All Services
                                   <ArrowUpRight size={19} />
-                                </a>
+                                </Link>
                               </div>
                             </motion.div>
                           )}
@@ -819,12 +780,12 @@ export default function Header() {
             group flex items-center
             justify-between border-b
             border-[var(--border-color)]
-            py-4 text-3xl font-extrabold
+            py-4 text-[17px] font-semibold
             tracking-tight
             text-[var(--foreground)]
             transition-colors
             hover:text-[var(--zen-gold)]
-            sm:text-4xl
+            sm:text-[19px]
           "
                       >
                         {link.label}
@@ -843,8 +804,8 @@ export default function Header() {
                 ))}
               </div>
 
-              <motion.a
-                href="/contact"
+              <MotionLink
+                to="/contact"
                 onClick={closeAll}
                 initial={{ opacity: 0, y: 25 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -858,7 +819,7 @@ export default function Header() {
               >
                 Start Your Project
                 <ArrowRight size={21} />
-              </motion.a>
+              </MotionLink>
 
               <p className="mt-8 text-sm text-[var(--muted)]">
                 Digital thinking. Creative execution.
