@@ -41,11 +41,10 @@ export default function GrowthOrbit() {
     <div
       className="
         relative mx-auto
-        flex h-[290px] w-full
-        max-w-[320px]
+        flex h-[300px] w-full
+        max-w-[350px]
         items-center justify-center
-        sm:h-[340px]
-        sm:max-w-[350px]
+        sm:h-[350px]
         lg:h-[390px]
       "
       aria-label="Zen Marketing digital services illustration"

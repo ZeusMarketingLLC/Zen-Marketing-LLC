@@ -12,6 +12,7 @@ import Contact from "./pages/Contact";
 import ScrollToTop from "./components/ui/ScrollToTop";
 import Footer from "./components/layout/Footer";
 import FloatingButtons from "./components/ui/FloatingButtons";
+import SEO from "./components/seo/SEO";
 
 function App() {
   return (
@@ -19,6 +20,10 @@ function App() {
       <ScrollToTop />
 
       <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
+
+        <SEO />
+
+        
         {/* Global Header */}
         <Header />
 
