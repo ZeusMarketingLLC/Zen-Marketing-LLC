@@ -1,12 +1,25 @@
-import PageIntro from "../components/ui/PageIntro";
+
+import PortfolioHero from "../sections/portfolio/PortfolioHero";
+import PortfolioProjects from "../sections/portfolio/PortfolioProjects";
+import PortfolioIndustries from "../sections/portfolio/PortfolioIndustries";
+import PortfolioCTA from "../sections/portfolio/PortfolioCTA";
 
 export default function Portfolio() {
   return (
-    <PageIntro
-      badge="Our Creative Work"
-      title="Discover Our"
-      highlight="Portfolio"
-      description="Take a closer look at our creative projects, marketing campaigns and website development work."
-    />
+    <main id="portfolio" className="portfolio-page">
+
+      {/* 01. Hero Section */}
+      <PortfolioHero />
+
+      {/* 02. Our Portfolio */}
+      <PortfolioProjects />
+
+      {/* 03. Industries We Serve */}
+      <PortfolioIndustries />
+
+      {/* 04. Final CTA */}
+      <PortfolioCTA />
+
+    </main>
   );
 }

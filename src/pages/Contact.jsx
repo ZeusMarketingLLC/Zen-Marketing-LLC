@@ -1,12 +1,27 @@
-import PageIntro from "../components/ui/PageIntro";
+
+import ContactHero from "../sections/contact/ContactHero";
+import ContactInfo from "../sections/contact/ContactInfo";
+import ContactForm from "../sections/contact/ContactForm";
+import ContactConnect from "../sections/contact/ContactConnect";
 
 export default function Contact() {
   return (
-    <PageIntro
-      badge="Let's Work Together"
-      title="Let's Start"
-      highlight="Something Great"
-      description="Tell us about your business goals and discover how Zen Marketing LLC can help."
-    />
+    <main id="contact" className="contact-page">
+
+      {/* 01. Hero Section */}
+      <ContactHero />
+
+      {/* 02. Contact Information */}
+      <ContactInfo />
+
+      {/* 03. Project Inquiry Form */}
+      <ContactForm />
+
+      {/* 04. Connect With Us */}
+      <ContactConnect />
+
+      {/* 05. Google Map */}
+
+    </main>
   );
 }

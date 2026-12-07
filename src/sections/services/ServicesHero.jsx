@@ -1,95 +1,102 @@
 
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
 
 import {
-  motion,
-  useReducedMotion,
-} from "motion/react";
-
-import {
-  Asterisk,
-  ArrowUpRight,
-  ArrowDownRight,
   ArrowRight,
+  ArrowUpRight,
   ChevronRight,
-  ChartNoAxesCombined,
+  Search,
   CodeXml,
   Palette,
+  Asterisk,
 } from "lucide-react";
 
 const ease = [0.22, 1, 0.36, 1];
 
-/* =========================================
+/* ========================================
+   HERO SERVICE CATEGORIES
+======================================== */
+
+const categories = [
+  {
+    title: "Digital Marketing",
+    description: "Build visibility. Reach the right audience.",
+    icon: Search,
+    type: "marketing",
+    href: "#digital-marketing",
+  },
+  {
+    title: "Web & Technology",
+    description: "Create meaningful digital experiences.",
+    icon: CodeXml,
+    type: "technology",
+    href: "#web-technology",
+  },
+  {
+    title: "Creative & Branding",
+    description: "Give your business a recognizable identity.",
+    icon: Palette,
+    type: "creative",
+    href: "#creative-branding",
+  },
+];
+
+/* ========================================
    DIGITAL MARKETING GRAPHIC
-========================================= */
+======================================== */
 
 function MarketingGraphic({ reduceMotion }) {
-  const bars = [25, 35, 31, 46, 52, 45, 60, 71];
+  const bars = [25, 42, 35, 58, 48, 75];
 
   return (
     <svg
-      viewBox="0 0 240 100"
+      viewBox="0 0 220 100"
       fill="none"
       aria-hidden="true"
-      className="
-        h-[90px] w-full
-        sm:h-[110px]
-        text-[var(--zen-gold)]
-      "
+      className="h-full w-full"
     >
-
       {/* Background Grid */}
 
       {[20, 40, 60, 80].map((y) => (
         <path
           key={y}
-          d={`M0 ${y} H240`}
+          d={`M15 ${y}H205`}
           stroke="currentColor"
-          strokeOpacity="0.12"
-          strokeDasharray="3 5"
+          strokeOpacity="0.08"
         />
       ))}
 
-      {/* Animated Graph Bars */}
+      {/* Animated Bars */}
 
       {bars.map((height, index) => (
         <motion.rect
           key={index}
-          x={index * 30 + 5}
-          width="19"
+          x={20 + index * 32}
+          width="20"
           rx="4"
-          fill="currentColor"
-          fillOpacity={0.2 + index * 0.1}
           initial={{
             height: reduceMotion ? height : 0,
-            y: reduceMotion ? 95 - height : 95,
+            y: reduceMotion ? 90 - height : 90,
           }}
-          whileInView={{
+          animate={{
             height,
-            y: 95 - height,
+            y: 90 - height,
           }}
-          viewport={{ once: true }}
           transition={{
-            duration: reduceMotion ? 0 : 0.8,
+            duration: reduceMotion ? 0 : 0.65,
             delay: reduceMotion ? 0 : index * 0.08,
             ease,
           }}
+          fill="currentColor"
+          fillOpacity={0.2 + index * 0.13}
         />
       ))}
 
-      {/* Animated Graph Line */}
+      {/* Growth Line */}
 
       <motion.path
-        d="
-          M14 60
-          L44 50
-          L74 54
-          L104 39
-          L134 33
-          L164 40
-          L194 25
-          L224 14
-        "
+        d="M30 62L62 44L94 51L126 28L158 38L190 10"
         stroke="currentColor"
         strokeWidth="1.8"
         strokeLinecap="round"
@@ -97,179 +104,144 @@ function MarketingGraphic({ reduceMotion }) {
         initial={{
           pathLength: reduceMotion ? 1 : 0,
         }}
-        whileInView={{
-          pathLength: 1,
-        }}
-        viewport={{ once: true }}
+        animate={{ pathLength: 1 }}
         transition={{
-          duration: reduceMotion ? 0 : 1.6,
+          duration: reduceMotion ? 0 : 1.2,
           ease,
         }}
       />
 
-      {/* Graph End Point */}
-
-      <motion.circle
-        cx="224"
-        cy="14"
-        r="4"
+      <circle
+        cx="190"
+        cy="10"
+        r="3"
         fill="currentColor"
-        animate={{
-          opacity: reduceMotion ? 1 : [1, 0.4, 1],
-        }}
-        transition={{
-          duration: 2.5,
-          repeat: reduceMotion ? 0 : Infinity,
-        }}
       />
-
     </svg>
   );
 }
 
-/* =========================================
-   WEBSITE AND MOBILE GRAPHIC
-========================================= */
+/* ========================================
+   WEB & TECHNOLOGY GRAPHIC
+======================================== */
 
 function TechnologyGraphic({ reduceMotion }) {
   return (
     <svg
-      viewBox="0 0 240 115"
+      viewBox="0 0 220 100"
       fill="none"
       aria-hidden="true"
-      className="
-        h-[90px] w-full
-        sm:h-[110px]
-        text-[var(--zen-gold)]
-      "
+      className="h-full w-full"
     >
-
-      {/* Desktop Website Mockup */}
+      {/* Desktop Browser */}
 
       <motion.g
-        animate={{
-          y: reduceMotion ? 0 : [0, -3, 0],
-        }}
+        animate={
+          reduceMotion
+            ? { y: 0 }
+            : { y: [0, -3, 0] }
+        }
         transition={{
           duration: 5,
           repeat: reduceMotion ? 0 : Infinity,
           ease: "easeInOut",
         }}
       >
-
-        {/* Desktop Window */}
-
         <rect
-          x="15"
-          y="7"
-          width="171"
-          height="87"
-          rx="8"
+          x="22"
+          y="10"
+          width="148"
+          height="76"
+          rx="7"
           fill="var(--surface)"
           stroke="currentColor"
-          strokeOpacity="0.6"
+          strokeOpacity="0.65"
         />
 
-        {/* Browser Navigation */}
-
         <path
-          d="M15 23H186"
+          d="M22 23H170"
           stroke="currentColor"
           strokeOpacity="0.3"
         />
 
-        {[25, 33, 41].map((x) => (
+        {[32, 39, 46].map((x) => (
           <circle
             key={x}
             cx={x}
-            cy="15"
-            r="2"
+            cy="17"
+            r="1.8"
             fill="currentColor"
             opacity="0.7"
           />
         ))}
 
-        {/* Browser Address Bar */}
+        {/* Desktop Website Content */}
 
         <rect
-          x="58"
-          y="12"
-          width="88"
-          height="6"
-          rx="3"
-          fill="currentColor"
-          opacity="0.15"
-        />
-
-        {/* Website Hero Image */}
-
-        <rect
-          x="25"
-          y="33"
-          width="70"
-          height="47"
-          rx="5"
-          fill="currentColor"
-          opacity="0.15"
-        />
-
-        {/* Code Symbol */}
-
-        <path
-          d="
-            M51 49 L43 56 L51 63
-            M69 49 L77 56 L69 63
-            M63 46 L57 66
-          "
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-
-        {/* Website Content Lines */}
-
-        <rect
-          x="105"
-          y="35"
-          width="60"
-          height="7"
+          x="33"
+          y="32"
+          width="62"
+          height="5"
           rx="2"
           fill="currentColor"
-          opacity="0.55"
+          opacity="0.65"
         />
-
-        {[49, 56, 63].map((y) => (
-          <rect
-            key={y}
-            x="105"
-            y={y}
-            width="63"
-            height="3"
-            rx="1.5"
-            fill="currentColor"
-            opacity="0.25"
-          />
-        ))}
 
         <rect
-          x="105"
-          y="71"
-          width="34"
-          height="9"
-          rx="4.5"
+          x="33"
+          y="43"
+          width="45"
+          height="3"
+          rx="1.5"
           fill="currentColor"
-          opacity="0.8"
+          opacity="0.3"
         />
 
+        <rect
+          x="33"
+          y="50"
+          width="54"
+          height="3"
+          rx="1.5"
+          fill="currentColor"
+          opacity="0.3"
+        />
+
+        <rect
+          x="33"
+          y="61"
+          width="30"
+          height="10"
+          rx="5"
+          fill="currentColor"
+          opacity="0.7"
+        />
+
+        <rect
+          x="110"
+          y="31"
+          width="48"
+          height="42"
+          rx="5"
+          fill="currentColor"
+          fillOpacity="0.12"
+        />
+
+        <path
+          d="M119 62L129 45L138 55L146 40L153 62Z"
+          fill="currentColor"
+          opacity="0.45"
+        />
       </motion.g>
 
-      {/* Mobile Website Mockup */}
+      {/* Mobile Device */}
 
       <motion.g
-        animate={{
-          y: reduceMotion ? 0 : [0, 3, 0],
-        }}
+        animate={
+          reduceMotion
+            ? { y: 0 }
+            : { y: [0, 3, 0] }
+        }
         transition={{
           duration: 4,
           repeat: reduceMotion ? 0 : Infinity,
@@ -277,336 +249,235 @@ function TechnologyGraphic({ reduceMotion }) {
         }}
       >
         <rect
-          x="171"
-          y="27"
-          width="45"
-          height="79"
-          rx="9"
-          fill="#19191f"
+          x="155"
+          y="28"
+          width="42"
+          height="66"
+          rx="7"
+          fill="var(--surface)"
           stroke="currentColor"
-          strokeWidth="1.3"
         />
 
         <rect
-          x="184"
-          y="32"
-          width="19"
+          x="166"
+          y="33"
+          width="20"
           height="3"
           rx="1.5"
           fill="currentColor"
-          opacity="0.6"
+          opacity="0.4"
         />
 
         <rect
-          x="177"
+          x="162"
           y="42"
-          width="33"
-          height="24"
+          width="28"
+          height="20"
           rx="3"
-          fill="#d8b96c"
-          opacity="0.65"
+          fill="currentColor"
+          opacity="0.2"
         />
 
-        {[73, 80, 87].map((y) => (
-          <rect
-            key={y}
-            x="178"
-            y={y}
-            width="30"
-            height="3"
-            rx="1.5"
-            fill="#d8b96c"
-            opacity="0.5"
-          />
-        ))}
+        <path
+          d="M163 69H188M163 75H183"
+          stroke="currentColor"
+          strokeOpacity="0.45"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
 
         <rect
-          x="187"
-          y="98"
-          width="13"
-          height="2"
-          rx="1"
-          fill="#d8b96c"
+          x="163"
+          y="81"
+          width="18"
+          height="5"
+          rx="2.5"
+          fill="currentColor"
+          opacity="0.7"
         />
-
       </motion.g>
-
     </svg>
   );
 }
 
-/* =========================================
-   CREATIVE BRANDING GRAPHIC
-========================================= */
+/* ========================================
+   CREATIVE & BRANDING GRAPHIC
+======================================== */
 
 function CreativeGraphic({ reduceMotion }) {
   return (
     <svg
-      viewBox="0 0 180 140"
-      aria-hidden="true"
+      viewBox="0 0 220 110"
       fill="none"
-      className="
-        h-[105px] w-[130px]
-        sm:h-[135px] sm:w-[175px]
-        text-[var(--zen-gold)]
-      "
+      aria-hidden="true"
+      className="h-full w-full"
     >
+      {/* Brand Color Cards */}
 
-      {/* Background Circles */}
-
-      {[43, 57, 68].map((radius) => (
-        <circle
-          key={radius}
-          cx="90"
-          cy="70"
-          r={radius}
-          stroke="currentColor"
-          strokeOpacity="0.12"
-          strokeDasharray="4 5"
-        />
-      ))}
-
-      {/* Animated Creative Cards */}
-
-      {[0, 1, 2, 3, 4, 5].map((item) => (
+      {[-24, -12, 0, 12, 24].map((rotation, index) => (
         <motion.g
-          key={item}
+          key={rotation}
           initial={{
-            rotate: reduceMotion ? item * 15 - 37.5 : 0,
+            rotate: reduceMotion ? rotation : 0,
+            opacity: reduceMotion ? 1 : 0,
           }}
-          whileInView={{
-            rotate: item * 15 - 37.5,
+          animate={{
+            rotate: rotation,
+            opacity: 1,
           }}
-          viewport={{ once: true }}
           transition={{
-            duration: reduceMotion ? 0 : 1,
-            delay: reduceMotion ? 0 : item * 0.08,
+            duration: reduceMotion ? 0 : 0.65,
+            delay: reduceMotion ? 0 : index * 0.06,
             ease,
           }}
           style={{
-            transformOrigin: "90px 70px",
+            transformOrigin: "110px 92px",
           }}
         >
           <rect
-            x="65"
-            y="17"
-            width="50"
-            height="106"
-            rx="8"
-            fill="currentColor"
-            fillOpacity={0.07 + item * 0.035}
+            x="83"
+            y="8"
+            width="54"
+            height="84"
+            rx="7"
+            fill="var(--surface)"
             stroke="currentColor"
-            strokeOpacity="0.5"
+            strokeOpacity="0.7"
           />
 
           <rect
-            x="73"
-            y="27"
-            width="34"
-            height="21"
+            x="90"
+            y="15"
+            width="40"
+            height="46"
             rx="4"
             fill="currentColor"
-            opacity={0.12 + item * 0.08}
+            fillOpacity={0.15 + index * 0.16}
           />
 
           <path
-            d="M74 100H106 M74 107H96"
+            d="M94 71H126M94 78H116"
             stroke="currentColor"
-            strokeOpacity="0.4"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeOpacity="0.5"
           />
-
         </motion.g>
       ))}
 
-      {/* Central Brand Symbol */}
-
       <circle
-        cx="90"
-        cy="70"
-        r="21"
-        fill="#19191f"
-        stroke="currentColor"
-        strokeWidth="1.2"
+        cx="110"
+        cy="92"
+        r="4"
+        fill="currentColor"
       />
-
-      <motion.g
-        animate={{
-          rotate: reduceMotion ? 0 : 360,
-        }}
-        transition={{
-          duration: 25,
-          repeat: reduceMotion ? 0 : Infinity,
-          ease: "linear",
-        }}
-        style={{
-          transformOrigin: "90px 70px",
-        }}
-      >
-        <path
-          d="
-            M90 57V83
-            M77 70H103
-            M81 61L99 79
-            M99 61L81 79
-          "
-          stroke="#d8b96c"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-      </motion.g>
-
     </svg>
   );
 }
 
-/* =========================================
-   SERVICE CATEGORY DATA
-========================================= */
+/* ========================================
+   CATEGORY CARD
+======================================== */
 
-const categories = [
-  {
-    id: "marketing",
-    title: "Digital Marketing",
-    description: "SEO · PPC · Social Media",
-    icon: ChartNoAxesCombined,
-    graphic: MarketingGraphic,
-    href: "#digital-marketing",
-  },
-  {
-    id: "technology",
-    title: "Web & Technology",
-    description: "Websites · Apps · Technology",
-    icon: CodeXml,
-    graphic: TechnologyGraphic,
-    href: "#web-technology",
-  },
-  {
-    id: "creative",
-    title: "Creative & Branding",
-    description: "Visual Identity · Graphics · Creative Content",
-    icon: Palette,
-    graphic: CreativeGraphic,
-    href: "#creative-branding",
-  },
-];
-
-/* =========================================
-   SERVICE CATEGORY BENTO CARD
-========================================= */
-
-function ServiceCard({
+function CategoryCard({
   item,
   index,
   reduceMotion,
 }) {
   const Icon = item.icon;
-  const Graphic = item.graphic;
-
-  const isWide = item.id === "creative";
+  const isCreative = item.type === "creative";
 
   return (
     <motion.a
       href={item.href}
       initial={{
         opacity: reduceMotion ? 1 : 0,
-        y: reduceMotion ? 0 : 22,
+        y: reduceMotion ? 0 : 15,
       }}
       animate={{
         opacity: 1,
         y: 0,
       }}
       transition={{
-        duration: reduceMotion ? 0 : 0.7,
+        duration: reduceMotion ? 0 : 0.6,
         delay: reduceMotion ? 0 : 0.15 + index * 0.1,
         ease,
       }}
       className={`
         group relative isolate
-        flex min-w-0 cursor-pointer
-        overflow-hidden rounded-[18px]
-        sm:rounded-[22px]
+        flex min-w-0
+        overflow-hidden
+        rounded-[16px]
+        sm:rounded-[20px]
         border border-[var(--border-color)]
         bg-[var(--surface)]
-        p-4 sm:p-5 lg:p-6
-        transition-[border-color,box-shadow,translate]
-        duration-300
+        p-3 sm:p-4
+        transition-colors duration-300
         hover:border-[var(--zen-gold)]
-        hover:shadow-lg
-        motion-safe:hover:-translate-y-1
         focus-visible:outline-2
-        focus-visible:outline-offset-4
+        focus-visible:outline-offset-2
         focus-visible:outline-[var(--zen-gold)]
         ${
-          isWide
+          isCreative
             ? `
               col-span-2
               items-center justify-between
-              gap-3 sm:gap-5
+              gap-3
             `
             : `
-              col-span-1
-              flex-col justify-between
-              gap-3
+              flex-col
+              justify-between
             `
         }
       `}
     >
-
       {/* Decorative Background Glow */}
 
       <div
         aria-hidden="true"
         className="
           pointer-events-none
-          absolute -right-16 -top-16
-          -z-10 h-40 w-40
+          absolute -right-10 -top-10
+          -z-10 h-32 w-32
           rounded-full
           bg-[var(--zen-gold-soft)]
-          blur-[50px]
-          opacity-0
-          transition-opacity duration-500
-          group-hover:opacity-100
+          blur-[45px]
         "
       />
 
-      {/* Category Text and Icon */}
+      {/* Category Content */}
 
-      <div className="min-w-0 flex-1">
+      <div
+        className={
+          isCreative
+            ? "min-w-0 flex-1"
+            : "min-w-0"
+        }
+      >
+        {/* Card Header */}
 
-        <div
-          className="
-            flex items-center
-            justify-between gap-2
-          "
-        >
-          <div
+        <div className="flex items-center justify-between gap-2">
+          <span
             className="
-              flex h-9 w-9
-              sm:h-11 sm:w-11
-              lg:h-12 lg:w-12
+              flex h-8 w-8
               shrink-0 items-center
-              justify-center
-              rounded-xl
-              border border-[var(--zen-gold)]/20
+              justify-center rounded-lg
               bg-[var(--zen-gold-soft)]
               text-[var(--zen-gold)]
             "
           >
             <Icon
-              aria-hidden="true"
+              size={17}
               strokeWidth={1.5}
-              className="
-                h-5 w-5
-                sm:h-6 sm:w-6
-              "
+              aria-hidden="true"
             />
-          </div>
+          </span>
 
-          {!isWide && (
+          {!isCreative && (
             <ArrowUpRight
-              aria-hidden="true"
-              size={19}
+              size={16}
               strokeWidth={1.5}
+              aria-hidden="true"
               className="
                 shrink-0
                 text-[var(--zen-gold)]
@@ -616,19 +487,18 @@ function ServiceCard({
               "
             />
           )}
-
         </div>
 
         {/* Category Heading */}
 
         <h2
           className="
-            mt-3 sm:mt-4
-            text-[14px]
-            sm:text-[17px]
-            lg:text-[19px]
+            mt-3
+            text-[13px]
+            sm:text-[14px]
+            lg:text-[15px]
             font-semibold
-            leading-[1.35]
+            leading-snug
             text-[var(--foreground)]
           "
         >
@@ -637,61 +507,91 @@ function ServiceCard({
 
         {/* Category Description */}
 
-        <p
+        <span
           className="
-            mt-2
+            mt-1.5 block
             text-[10px]
-            sm:text-[12px]
-            leading-[1.7]
+            sm:text-[11px]
+            lg:text-[12px]
+            leading-[1.6]
             text-[var(--muted)]
           "
         >
           {item.description}
-        </p>
+        </span>
 
+        {isCreative && (
+          <span
+            className="
+              mt-3 inline-flex
+              items-center gap-1.5
+              text-[10px]
+              sm:text-[11px]
+              font-medium
+              text-[var(--zen-gold)]
+            "
+          >
+            Discover More
+            <ArrowUpRight
+              size={13}
+              aria-hidden="true"
+            />
+          </span>
+        )}
       </div>
 
-      {/* Animated Category Illustration */}
+      {/* Category Illustration */}
 
       <div
         className={`
-          min-w-0
+          text-[var(--zen-gold)]
+          transition-transform duration-500
+          motion-safe:group-hover:scale-[1.04]
           ${
-            isWide
-              ? "flex shrink-0 items-center gap-2"
-              : "w-full"
+            isCreative
+              ? `
+                h-[90px]
+                sm:h-[100px]
+                w-[42%]
+                shrink-0
+              `
+              : `
+                mt-3
+                h-[70px]
+                sm:h-[80px]
+                lg:h-[90px]
+                w-full
+              `
           }
         `}
       >
-        <Graphic reduceMotion={reduceMotion} />
-
-        {isWide && (
-          <ArrowUpRight
-            aria-hidden="true"
-            size={22}
-            strokeWidth={1.5}
-            className="
-              hidden sm:block
-              shrink-0
-              text-[var(--zen-gold)]
-              transition-transform duration-300
-              motion-safe:group-hover:translate-x-0.5
-              motion-safe:group-hover:-translate-y-0.5
-            "
+        {item.type === "marketing" && (
+          <MarketingGraphic
+            reduceMotion={reduceMotion}
           />
         )}
 
-      </div>
+        {item.type === "technology" && (
+          <TechnologyGraphic
+            reduceMotion={reduceMotion}
+          />
+        )}
 
+        {item.type === "creative" && (
+          <CreativeGraphic
+            reduceMotion={reduceMotion}
+          />
+        )}
+      </div>
     </motion.a>
   );
 }
 
-/* =========================================
-   MAIN HERO FEATURE CARD
-========================================= */
+/* ========================================
+   MAIN HERO CONTENT CARD
+======================================== */
 
-function HeroFeature({ reduceMotion }) {
+function HeroContent({ reduceMotion }) {
   return (
     <motion.div
       initial={{
@@ -703,32 +603,23 @@ function HeroFeature({ reduceMotion }) {
         y: 0,
       }}
       transition={{
-        duration: reduceMotion ? 0 : 0.8,
+        duration: reduceMotion ? 0 : 0.7,
         ease,
       }}
       className="
-        group relative isolate
-        flex h-full min-w-0
+        relative isolate
+        flex min-w-0
         flex-col justify-center
         overflow-hidden
         rounded-[20px]
-        sm:rounded-[26px]
-        lg:rounded-[30px]
-        border border-[#d8b96c]/30
+        sm:rounded-[24px]
+        border border-[#d8b96c]/25
         bg-[#19191f]
-        px-5 py-8
-        sm:px-8 sm:py-10
-        lg:px-10 lg:py-12
-        xl:px-12
+        p-5 sm:p-7 lg:p-8
         text-white
       "
     >
-
-      {/* =====================================
-          BACKGROUND DECORATIONS
-      ===================================== */}
-
-      {/* Grid Pattern */}
+      {/* Background Grid */}
 
       <div
         aria-hidden="true"
@@ -736,350 +627,230 @@ function HeroFeature({ reduceMotion }) {
           pointer-events-none
           absolute inset-0 -z-10
           opacity-[0.035]
-          bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)]
-          bg-size-[35px_35px]
+          bg-[linear-gradient(to_right,#d8b96c_1px,transparent_1px),linear-gradient(to_bottom,#d8b96c_1px,transparent_1px)]
+          bg-size-[28px_28px]
         "
       />
 
-      {/* Gold Glow */}
+      {/* Gold Background Glow */}
 
       <div
         aria-hidden="true"
         className="
           pointer-events-none
-          absolute -right-28 -top-28
-          -z-10
-          h-[360px] w-[360px]
+          absolute -right-20 -bottom-20
+          -z-10 h-64 w-64
           rounded-full
           bg-[#d8b96c]/10
-          blur-[100px]
+          blur-[80px]
         "
       />
 
-      {/* Decorative Concentric Circles */}
+      {/* Decorative Rings */}
 
-      <div
+      <svg
+        viewBox="0 0 250 250"
+        fill="none"
         aria-hidden="true"
         className="
           pointer-events-none
-          absolute -bottom-28 -right-28
-          -z-10
-          h-[350px] w-[350px]
-          sm:h-[440px] sm:w-[440px]
+          absolute -right-20 -bottom-24
+          -z-10 h-[250px] w-[250px]
+          text-[#d8b96c]
         "
       >
-        {[0, 1, 2, 3, 4, 5].map((ring) => (
-          <span
-            key={ring}
-            style={{
-              inset: `${ring * 24}px`,
-            }}
-            className="
-              absolute rounded-full
-              border border-[#d8b96c]/10
-            "
+        {[45, 65, 85, 105, 120].map((r) => (
+          <circle
+            key={r}
+            cx="125"
+            cy="125"
+            r={r}
+            stroke="currentColor"
+            strokeOpacity="0.09"
           />
         ))}
-      </div>
+      </svg>
 
-      {/* =====================================
-          FEATURE CARD HEADER
-      ===================================== */}
+      {/* Hero Eyebrow */}
 
-      <div
-        className="
-          flex items-center
-          justify-between gap-4
-        "
-      >
-        <div
-          className="
-            flex items-center gap-2
-          "
-        >
-          <span
-            aria-hidden="true"
-            className="
-              h-2 w-2 shrink-0
-              rounded-full
-              bg-[#d8b96c]
-            "
-          />
-
-          <span
-            className="
-              text-[9px] sm:text-[11px]
-              lg:text-xs
-              font-medium uppercase
-              tracking-[0.15em]
-              text-[#d8b96c]
-            "
-          >
-            Built for the Digital World
-          </span>
-        </div>
-
-        {/* Brand Symbol */}
-
-        <motion.div
-          animate={{
-            rotate: reduceMotion ? 0 : 360,
-          }}
-          transition={{
-            duration: 35,
-            repeat: reduceMotion ? 0 : Infinity,
-            ease: "linear",
-          }}
-        >
-          <Asterisk
-            aria-hidden="true"
-            strokeWidth={1.2}
-            className="
-              h-7 w-7
-              sm:h-9 sm:w-9
-              lg:h-12 lg:w-12
-              text-[#d8b96c]
-            "
-          />
-        </motion.div>
-
-      </div>
-
-      {/* =====================================
-          MAIN HERO CONTENT
-      ===================================== */}
-
-      <div className="relative mt-7 sm:mt-9 lg:mt-12">
-
-        {/* Main SEO Heading */}
-
-        <motion.h1
-          initial={{
-            opacity: reduceMotion ? 1 : 0,
-            y: reduceMotion ? 0 : 15,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: reduceMotion ? 0 : 0.7,
-            delay: reduceMotion ? 0 : 0.15,
-            ease,
-          }}
-          className="
-            text-[30px]
-            min-[380px]:text-[34px]
-            sm:text-[42px]
-            lg:text-[46px]
-            xl:text-[52px]
-            font-semibold
-            leading-[1.15]
-            tracking-[-0.035em]
-            text-white
-          "
-        >
-          Think Bigger.
-
-          <span
-            className="
-              mt-1 block
-              text-[#d8b96c]
-            "
-          >
-            Build Better.
-          </span>
-
-          <span className="mt-1 block">
-            Grow Smarter.
-          </span>
-
-        </motion.h1>
-
-        {/* Hero Introduction */}
-
-        <motion.p
-          initial={{
-            opacity: reduceMotion ? 1 : 0,
-            y: reduceMotion ? 0 : 15,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: reduceMotion ? 0 : 0.7,
-            delay: reduceMotion ? 0 : 0.25,
-            ease,
-          }}
-          className="
-            mt-5 sm:mt-6
-            max-w-[520px]
-            text-[14px]
-            lg:text-[15px]
-            leading-[1.85]
-            text-[#b9b9c4]
-          "
-        >
-          Zen Marketing LLC brings professional digital
-          marketing services and creative technology
-          together. From search engine optimization to
-          website development, we help businesses build
-          a stronger digital presence with clear goals
-          and thoughtful strategies.
-        </motion.p>
-
-        {/* =====================================
-            HERO CTA BUTTONS
-        ===================================== */}
-
-        <motion.div
-          initial={{
-            opacity: reduceMotion ? 1 : 0,
-            y: reduceMotion ? 0 : 15,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: reduceMotion ? 0 : 0.7,
-            delay: reduceMotion ? 0 : 0.35,
-            ease,
-          }}
-          className="
-            mt-6 sm:mt-8
-            flex flex-wrap
-            items-center gap-3
-          "
-        >
-
-          {/* Discover Services */}
-
-          <a
-            href="#services-overview"
-            className="
-              group/primary
-              inline-flex items-center
-              justify-center gap-2.5
-              rounded-full
-              border border-[#d8b96c]
-              bg-[#d8b96c]
-              px-4 py-3
-              sm:px-5 sm:py-3.5
-              text-[12px] sm:text-[14px]
-              font-medium
-              text-[#19191f]
-              transition-all duration-300
-              hover:bg-[#e8ce91]
-              motion-safe:hover:-translate-y-1
-              focus-visible:outline-2
-              focus-visible:outline-offset-4
-              focus-visible:outline-[#d8b96c]
-            "
-          >
-            Discover Services
-
-            <ArrowDownRight
-              aria-hidden="true"
-              size={18}
-              strokeWidth={1.6}
-              className="
-                shrink-0
-                transition-transform duration-300
-                motion-safe:group-hover/primary:translate-x-0.5
-                motion-safe:group-hover/primary:translate-y-0.5
-              "
-            />
-
-          </a>
-
-          {/* Contact Button */}
-
-          <Link
-            to="/contact"
-            className="
-              group/contact
-              inline-flex items-center
-              justify-center gap-2.5
-              rounded-full
-              border border-[#d8b96c]/50
-              bg-transparent
-              px-4 py-3
-              sm:px-5 sm:py-3.5
-              text-[12px] sm:text-[14px]
-              font-medium
-              text-[#d8b96c]
-              transition-all duration-300
-              hover:border-[#d8b96c]
-              hover:bg-[#d8b96c]/10
-              motion-safe:hover:-translate-y-1
-              focus-visible:outline-2
-              focus-visible:outline-offset-4
-              focus-visible:outline-[#d8b96c]
-            "
-          >
-            Contact Us
-
-            <ArrowUpRight
-              aria-hidden="true"
-              size={18}
-              strokeWidth={1.6}
-              className="
-                shrink-0
-                transition-transform duration-300
-                motion-safe:group-hover/contact:translate-x-0.5
-                motion-safe:group-hover/contact:-translate-y-0.5
-              "
-            />
-
-          </Link>
-
-        </motion.div>
-
-      </div>
-
-      {/* =====================================
-          FEATURE CARD SIGNATURE
-      ===================================== */}
-
-      <div
-        className="
-          mt-8 sm:mt-10 lg:mt-12
-          flex items-center
-          gap-3
-          border-t border-[#d8b96c]/20
-          pt-5 sm:pt-6
-        "
-      >
-        <Asterisk
+      <div className="mb-4 flex items-center gap-2.5">
+        <span
           aria-hidden="true"
-          size={16}
-          strokeWidth={1.5}
-          className="shrink-0 text-[#d8b96c]"
+          className="
+            h-1.5 w-1.5
+            shrink-0 rounded-full
+            bg-[#d8b96c]
+          "
         />
 
         <span
           className="
             text-[9px]
-            sm:text-[11px]
+            sm:text-[10px]
             font-medium uppercase
-            tracking-[0.12em]
-            text-[#d8b96c]/90
+            tracking-[0.17em]
+            text-[#d8b96c]
           "
         >
-          Strategy. Creativity. Technology.
+          Built for the Digital World
         </span>
 
+        <span
+          aria-hidden="true"
+          className="h-px w-7 bg-[#d8b96c]/60"
+        />
       </div>
 
+      {/* Main Hero Heading */}
+
+      <h1
+        id="services-hero-heading"
+        className="
+          text-[28px]
+          sm:text-[34px]
+          lg:text-[40px]
+          font-semibold
+          leading-[1.15]
+          tracking-[-0.035em]
+          text-white
+        "
+      >
+        <span className="block">
+          Think Bigger.
+        </span>
+
+        <span className="block text-[#d8b96c]">
+          Build Better.
+        </span>
+
+        <span className="block">
+          Grow Smarter.
+        </span>
+      </h1>
+
+      {/* Decorative Gold Line */}
+
+      <div
+        aria-hidden="true"
+        className="
+          mt-4
+          h-px w-12
+          bg-[#d8b96c]
+        "
+      />
+
+      {/* Hero Description */}
+
+      <p
+        className="
+          mt-4 max-w-[430px]
+          text-[13px]
+          lg:text-[14px]
+          leading-[1.8]
+          text-[#b9b9c4]
+        "
+      >
+        Zen Marketing LLC brings digital marketing
+        services and creative technology together.
+        We help businesses build stronger digital
+        experiences and connect with the right audience.
+      </p>
+
+      {/* =====================================
+          HERO CTA BUTTONS
+      ===================================== */}
+
+      <div
+        className="
+          mt-5 sm:mt-6
+          flex flex-wrap
+          items-center
+          gap-2 sm:gap-3
+        "
+      >
+        {/* Primary Button */}
+
+        <a
+          href="#services-overview"
+          className="
+            group inline-flex
+            min-h-10
+            items-center justify-center
+            gap-2
+            rounded-full
+            bg-[#d8b96c]
+            px-3.5 py-2.5
+            sm:px-4
+            text-[11px]
+            sm:text-[12px]
+            font-semibold
+            text-[#19191f]
+            transition-colors duration-300
+            hover:bg-[#e6ca85]
+            focus-visible:outline-2
+            focus-visible:outline-offset-4
+            focus-visible:outline-[#d8b96c]
+          "
+        >
+          Discover Services
+
+          <ArrowRight
+            size={14}
+            strokeWidth={1.7}
+            aria-hidden="true"
+            className="
+              transition-transform duration-300
+              motion-safe:group-hover:translate-x-1
+            "
+          />
+        </a>
+
+        {/* Secondary Button */}
+
+        <Link
+          to="/contact"
+          className="
+            group inline-flex
+            min-h-10
+            items-center justify-center
+            gap-2
+            rounded-full
+            border border-[#d8b96c]/40
+            px-3.5 py-2.5
+            sm:px-4
+            text-[11px]
+            sm:text-[12px]
+            font-medium
+            text-[#d8b96c]
+            transition-colors duration-300
+            hover:border-[#d8b96c]
+            hover:bg-[#d8b96c]/10
+            focus-visible:outline-2
+            focus-visible:outline-offset-4
+            focus-visible:outline-[#d8b96c]
+          "
+        >
+          Contact Us
+
+          <ArrowUpRight
+            size={14}
+            strokeWidth={1.7}
+            aria-hidden="true"
+            className="
+              transition-transform duration-300
+              motion-safe:group-hover:translate-x-0.5
+              motion-safe:group-hover:-translate-y-0.5
+            "
+          />
+        </Link>
+      </div>
     </motion.div>
   );
 }
 
-/* =========================================
+/* ========================================
    MAIN SERVICES HERO SECTION
-========================================= */
+======================================== */
 
 export default function ServicesHero() {
   const reduceMotion = useReducedMotion();
@@ -1087,9 +858,10 @@ export default function ServicesHero() {
   return (
     <section
       id="services-hero"
+      aria-labelledby="services-hero-heading"
       className="
-        zen-section
-        relative w-full overflow-hidden
+        zen-section relative
+        w-full overflow-hidden
         bg-[var(--background)]
         text-[var(--foreground)]
       "
@@ -1101,7 +873,6 @@ export default function ServicesHero() {
           px-5 sm:px-8 lg:px-10
         "
       >
-
         {/* =====================================
             BREADCRUMBS
         ===================================== */}
@@ -1110,59 +881,54 @@ export default function ServicesHero() {
           aria-label="Breadcrumb"
           initial={{
             opacity: reduceMotion ? 1 : 0,
+            y: reduceMotion ? 0 : -8,
           }}
           animate={{
             opacity: 1,
+            y: 0,
           }}
           transition={{
-            duration: reduceMotion ? 0 : 0.5,
+            duration: reduceMotion ? 0 : 0.4,
           }}
-          className="mb-5 sm:mb-6 lg:mb-7"
+          className="
+            mb-4 sm:mb-5
+            flex items-center gap-2
+            text-[11px]
+            sm:text-[12px]
+          "
         >
-          <ol
+          <Link
+            to="/"
             className="
-              flex items-center
-              gap-2
-              text-[12px]
-              sm:text-[13px]
+              text-[var(--muted)]
+              transition-colors duration-300
+              hover:text-[var(--zen-gold)]
+              focus-visible:outline-2
+              focus-visible:outline-[var(--zen-gold)]
             "
           >
-            <li>
-              <Link
-                to="/"
-                className="
-                  text-[var(--muted)]
-                  transition-colors duration-300
-                  hover:text-[var(--zen-gold)]
-                "
-              >
-                Home
-              </Link>
-            </li>
+            Home
+          </Link>
 
-            <li aria-hidden="true">
-              <ChevronRight
-                size={13}
-                strokeWidth={1.5}
-                className="text-[var(--muted)]"
-              />
-            </li>
+          <ChevronRight
+            size={13}
+            aria-hidden="true"
+            className="text-[var(--muted)]"
+          />
 
-            <li
-              aria-current="page"
-              className="
-                font-medium
-                text-[var(--zen-gold)]
-              "
-            >
-              Services
-            </li>
-
-          </ol>
+          <span
+            aria-current="page"
+            className="
+              font-medium
+              text-[var(--zen-gold)]
+            "
+          >
+            Services
+          </span>
         </motion.nav>
 
         {/* =====================================
-            MAIN BENTO GRID
+            COMPACT PREMIUM BENTO GRID
         ===================================== */}
 
         <div
@@ -1170,75 +936,71 @@ export default function ServicesHero() {
             grid grid-cols-1
             items-stretch
             gap-3 sm:gap-4
-            lg:grid-cols-[1.1fr_0.9fr]
+            lg:grid-cols-[1.05fr_0.95fr]
             lg:gap-5
           "
         >
+          {/* LEFT SIDE — MAIN HERO CARD */}
 
-          {/* Main Feature Card */}
-
-          <HeroFeature
+          <HeroContent
             reduceMotion={reduceMotion}
           />
 
-          {/* Service Category Grid */}
+          {/* RIGHT SIDE — CATEGORY CARDS */}
 
           <div
             className="
               grid min-w-0
               grid-cols-2
               gap-3 sm:gap-4
-              lg:gap-5
             "
           >
             {categories.map((item, index) => (
-              <ServiceCard
-                key={item.id}
+              <CategoryCard
+                key={item.type}
                 item={item}
                 index={index}
                 reduceMotion={reduceMotion}
               />
             ))}
           </div>
-
         </div>
 
         {/* =====================================
-            BOTTOM HERO SIGNATURE
+            HERO BOTTOM SIGNATURE
         ===================================== */}
 
         <motion.div
           initial={{
             opacity: reduceMotion ? 1 : 0,
-            y: reduceMotion ? 0 : 10,
+            y: reduceMotion ? 0 : 8,
           }}
           animate={{
             opacity: 1,
             y: 0,
           }}
           transition={{
-            duration: reduceMotion ? 0 : 0.7,
-            delay: reduceMotion ? 0 : 0.5,
+            duration: reduceMotion ? 0 : 0.5,
+            delay: reduceMotion ? 0 : 0.45,
             ease,
           }}
           className="
-            mt-5 sm:mt-7
-            flex flex-wrap
-            items-center justify-between
-            gap-3
+            mt-4 sm:mt-5
+            flex items-center
+            justify-between gap-3
+            border-t
+            border-[var(--border-color)]
+            pt-3
           "
         >
-          <div
-            className="
-              flex items-center
-              gap-2
-            "
-          >
-            <span
+          <div className="flex items-center gap-2">
+            <Asterisk
+              size={15}
+              strokeWidth={1.5}
               aria-hidden="true"
               className="
-                h-px w-6 sm:w-10
-                bg-[var(--zen-gold)]
+                shrink-0
+                text-[var(--zen-gold)]
               "
             />
 
@@ -1246,9 +1008,7 @@ export default function ServicesHero() {
               className="
                 text-[9px]
                 sm:text-[11px]
-                font-medium uppercase
-                tracking-[0.12em]
-                text-[var(--zen-gold)]
+                text-[var(--muted)]
               "
             >
               One Agency. Connected Digital Services.
@@ -1258,30 +1018,28 @@ export default function ServicesHero() {
           <a
             href="#services-overview"
             className="
-              group/scroll
-              flex items-center gap-2
-              text-[11px] sm:text-[13px]
-              text-[var(--muted)]
-              transition-colors duration-300
-              hover:text-[var(--zen-gold)]
+              group inline-flex
+              shrink-0 items-center gap-1.5
+              text-[10px]
+              sm:text-[11px]
+              font-medium
+              text-[var(--zen-gold)]
+              focus-visible:outline-2
+              focus-visible:outline-[var(--zen-gold)]
             "
           >
             Discover More
 
             <ArrowRight
+              size={13}
               aria-hidden="true"
-              size={16}
-              strokeWidth={1.5}
               className="
-                text-[var(--zen-gold)]
                 transition-transform duration-300
-                motion-safe:group-hover/scroll:translate-x-1
+                motion-safe:group-hover:translate-x-1
               "
             />
           </a>
-
         </motion.div>
-
       </div>
     </section>
   );

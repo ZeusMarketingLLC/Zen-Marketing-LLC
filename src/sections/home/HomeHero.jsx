@@ -150,16 +150,16 @@ export default function HomeHero() {
                 xl:text-[65px]
               "
             >
-              <span className="block">Your Growth.</span>
+              <span className="block">Peace of Mind</span>
 
-              <span
-                className="
-                  mt-2 block
-                  text-[var(--zen-gold)]
-                "
-              >
-                Our Creative Edge.
-              </span>
+<span
+  className="
+    mt-2 block
+    text-[var(--zen-gold)]
+  "
+>
+  Marketing
+</span>
             </motion.h1>
 
             {/* Description */}
@@ -175,7 +175,8 @@ export default function HomeHero() {
                 lg:mx-0
               "
             >
-              SEO, paid advertising, and websites that help businesses grow.
+              We manage your website, SEO and advertising while you focus on your business.
+Get clear updates on what is working and where we are focusing next.
             </motion.p>
 
             {/* CTA Buttons */}
