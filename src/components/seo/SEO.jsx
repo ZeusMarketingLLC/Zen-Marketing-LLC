@@ -2,193 +2,207 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-/* =========================================
-   01. GLOBAL WEBSITE SETTINGS
-========================================= */
+/* ========================================
+   GLOBAL WEBSITE CONFIGURATION
+======================================== */
 
 const website = {
   name: "Zen Marketing LLC",
   domain: "",
   language: "en-US",
+
+  // Development Mode
+  // Change to true when the website is live
   allowIndexing: false,
-
-  defaultTitle: "Zen Marketing LLC",
-
-  defaultDescription:
-    "Zen Marketing LLC provides professional digital marketing and website development services.",
 };
 
-/* =========================================
-   02. PAGE SPECIFIC SEO
-========================================= */
+/* ========================================
+   PAGE SEO CONFIGURATION
+======================================== */
 
 const pageSEO = {
-
-  /* HOMEPAGE */
-
   "/": {
     title: "Digital Marketing Agency | Zen Marketing LLC",
     description:
-      "Grow your business with Zen Marketing LLC. Our digital marketing services include SEO, Google Ads, social media marketing and website development.",
-    canonical: "/",
+      "Grow your business with Zen Marketing LLC. We provide professional SEO, digital advertising, website development and creative marketing services.",
     robots: "index, follow",
   },
 
-  /* ABOUT US */
-
   "/about": {
-    title: "About Our Marketing Agency | Zen Marketing LLC",
+    title: "About Our Digital Agency | Zen Marketing LLC",
     description:
-      "Learn about Zen Marketing LLC and our approach to digital marketing, website development and business growth.",
-    canonical: "/about",
+      "Learn about Zen Marketing LLC, our creative approach and the values behind our digital marketing services. Meet the team behind our work.",
     robots: "noindex, follow",
   },
-
-  /* SERVICES */
 
   "/services": {
     title: "Digital Marketing Services | Zen Marketing LLC",
     description:
-      "Discover our digital marketing services including SEO, Google Ads, social media marketing and website development.",
-    canonical: "/services",
+      "Discover our digital marketing services including SEO, Google Ads, Meta Ads, website development, social media marketing and creative branding.",
     robots: "noindex, follow",
   },
-
-  /* PORTFOLIO */
 
   "/portfolio": {
-    title: "Digital Marketing Portfolio | Zen Marketing LLC",
+    title: "Our Digital Portfolio | Zen Marketing LLC",
     description:
-      "View our website development and digital marketing projects at Zen Marketing LLC.",
-    canonical: "/portfolio",
+      "Discover our portfolio of website development, digital advertising, SEO and creative projects across different businesses and industries.",
     robots: "noindex, follow",
   },
-
-  /* BLOG */
 
   "/blog": {
     title: "Digital Marketing Blog | Zen Marketing LLC",
     description:
-      "Read practical articles about SEO, Google Ads, website development and digital marketing.",
-    canonical: "/blog",
+      "Read practical digital marketing insights covering SEO, paid advertising, website development, branding and social media marketing strategies.",
     robots: "noindex, follow",
   },
-
-  /* CONTACT */
 
   "/contact": {
-    title: "Contact Our Team | Zen Marketing LLC",
+    title: "Contact Our Digital Agency | Zen Marketing LLC",
     description:
-      "Contact Zen Marketing LLC to discuss your website development and digital marketing needs.",
-    canonical: "/contact",
+      "Contact Zen Marketing LLC to discuss your digital marketing needs. Connect with our team for SEO, website development and advertising services.",
     robots: "noindex, follow",
   },
 
-  /* ADD NEW PAGE SEO BELOW */
+  "/thank-you": {
+    title: "Thank You | Zen Marketing LLC",
+    description:
+      "Thank you for your interest in Zen Marketing LLC. Discover our digital marketing services and creative portfolio.",
+    robots: "noindex, follow",
+  },
 
+  "/404": {
+    title: "404 Page Not Found | Zen Marketing LLC",
+    description:
+      "The requested page could not be found. Return to the Zen Marketing LLC website to discover our services and digital marketing resources.",
+    robots: "noindex, follow",
+  },
 };
 
-/* =========================================
-   03. META TAG MANAGEMENT
-========================================= */
+/* ========================================
+   FALLBACK SEO FOR INVALID URLS
+======================================== */
+
+const notFoundSEO = pageSEO["/404"];
+
+/* ========================================
+   UPDATE META TAGS
+======================================== */
 
 function setMeta(name, content) {
-  const tags = document.head.querySelectorAll(
+  const existingTags = document.head.querySelectorAll(
     `meta[name="${name}"]`
   );
 
-  if (!content) {
-    tags.forEach((tag) => tag.remove());
-    return;
+  let meta = existingTags[0];
+
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.setAttribute("name", name);
+    document.head.appendChild(meta);
   }
 
-  let tag = tags[0];
+  meta.setAttribute("content", content);
 
-  if (!tag) {
-    tag = document.createElement("meta");
-    tag.setAttribute("name", name);
-    document.head.appendChild(tag);
-  }
-
-  tag.setAttribute("content", content);
-
-  Array.from(tags)
-    .slice(1)
-    .forEach((duplicate) => duplicate.remove());
+  // Remove duplicate meta tags
+  existingTags.forEach((tag, index) => {
+    if (index > 0) tag.remove();
+  });
 }
 
-/* =========================================
-   04. CANONICAL URL MANAGEMENT
-========================================= */
+/* ========================================
+   UPDATE CANONICAL URL
+======================================== */
 
-function setCanonical(path) {
-  const links = document.head.querySelectorAll(
+function setCanonical(url) {
+  const existingTags = document.head.querySelectorAll(
     'link[rel="canonical"]'
   );
 
-  if (!website.domain || !path) {
-    links.forEach((link) => link.remove());
+  // Remove canonical if URL is unavailable
+  if (!url) {
+    existingTags.forEach((tag) => tag.remove());
     return;
   }
 
-  let link = links[0];
+  let canonical = existingTags[0];
 
-  if (!link) {
-    link = document.createElement("link");
-    link.setAttribute("rel", "canonical");
-    document.head.appendChild(link);
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.setAttribute("rel", "canonical");
+    document.head.appendChild(canonical);
   }
 
-  link.setAttribute(
-    "href",
-    new URL(path, website.domain).href
-  );
+  canonical.setAttribute("href", url);
 
-  Array.from(links)
-    .slice(1)
-    .forEach((duplicate) => duplicate.remove());
+  // Remove duplicate canonical tags
+  existingTags.forEach((tag, index) => {
+    if (index > 0) tag.remove();
+  });
 }
 
-/* =========================================
-   05. AUTOMATIC SEO MANAGEMENT
-========================================= */
+/* ========================================
+   NORMALIZE PAGE PATH
+======================================== */
+
+function normalizePath(pathname) {
+  return pathname.replace(/\/+$/, "") || "/";
+}
+
+/* ========================================
+   MAIN SEO COMPONENT
+======================================== */
 
 export default function SEO() {
   const { pathname } = useLocation();
 
-  const currentPath =
-    pathname.replace(/\/+$/, "") || "/";
-
   useEffect(() => {
-    const seo = {
-      title: website.defaultTitle,
-      description: website.defaultDescription,
-      canonical: "",
-      robots: "noindex, follow",
-      ...pageSEO[currentPath],
-    };
+    const path = normalizePath(pathname);
 
-    // Page title
-    document.title = seo.title;
-
-    // Website language
-    document.documentElement.lang = website.language;
-
-    // Meta description
-    setMeta("description", seo.description);
-
-    // Robots
-    setMeta(
-      "robots",
-      website.allowIndexing
-        ? seo.robots
-        : "noindex, follow"
+    const isKnownPage = Object.prototype.hasOwnProperty.call(
+      pageSEO,
+      path
     );
 
-    // Canonical URL
-    setCanonical(seo.canonical);
+    const seo = isKnownPage
+      ? pageSEO[path]
+      : notFoundSEO;
 
-  }, [currentPath]);
+    const isUtilityPage =
+      path === "/thank-you" ||
+      path === "/404" ||
+      !isKnownPage;
+
+    /* Page Title */
+
+    document.title = seo.title;
+
+    /* Website Language */
+
+    document.documentElement.lang = website.language;
+
+    /* Meta Description */
+
+    setMeta("description", seo.description);
+
+    /* Search Engine Indexing */
+
+    const robots =
+      !website.allowIndexing || isUtilityPage
+        ? "noindex, follow"
+        : seo.robots;
+
+    setMeta("robots", robots);
+
+    /* Canonical URL */
+
+    const canonical =
+      website.domain && !isUtilityPage
+        ? `${website.domain.replace(/\/+$/, "")}${path}`
+        : "";
+
+    setCanonical(canonical);
+
+  }, [pathname]);
 
   return null;
 }
