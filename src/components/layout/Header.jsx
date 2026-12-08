@@ -282,6 +282,10 @@ export default function Header() {
   const { pathname } = useLocation();
   const active = pathname;
 
+  const isServicesActive =
+    pathname === "/services" ||
+    pathname.startsWith("/services/");
+
   const headerRef = useRef(null);
   const closeTimer = useRef(null);
   const reducedMotion = useReducedMotion();
@@ -495,7 +499,7 @@ export default function Header() {
       px-5 text-sm font-semibold
       transition-all duration-300
       ${
-        servicesOpen || active === "/services"
+        servicesOpen || isServicesActive
           ? theme === "dark"
             ? "bg-[var(--zen-gold)] text-[#171717]"
             : "bg-[#171717] text-white"
@@ -706,7 +710,7 @@ export default function Header() {
                                   return (
                                     <Link
                                       key={service.title}
-                                      to="/services"
+                                      to={service.href}
                                       onClick={closeAll}
                                       className="
                           flex items-center gap-4
