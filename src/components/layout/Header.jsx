@@ -34,7 +34,7 @@ const services = [
     title: "Search Engine Optimization",
     description: "Get found by the customers searching for you.",
     icon: Search,
-    href: "/services",
+    href: "/services/search-engine-optimization",
   },
   {
     title: "Google Ads Management",

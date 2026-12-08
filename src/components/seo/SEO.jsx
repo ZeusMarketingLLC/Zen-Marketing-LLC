@@ -76,6 +76,13 @@ const pageSEO = {
       "The requested page could not be found. Return to the Zen Marketing LLC website to discover our services and digital marketing resources.",
     robots: "noindex, follow",
   },
+
+  "/services/search-engine-optimization": {
+    title: "Professional Search Engine Optimization Services",
+    description:
+      "Build organic visibility with professional SEO services from Zen Marketing LLC. Connect with your target audience and start planning your SEO strategy today.",
+    robots: "noindex, follow",
+  },
 };
 
 /* ========================================
