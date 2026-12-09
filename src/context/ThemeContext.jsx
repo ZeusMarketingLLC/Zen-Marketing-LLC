@@ -1,12 +1,17 @@
+
 import { createContext, useContext, useEffect, useState } from "react";
 
 const ThemeContext = createContext(null);
 
 function getInitialTheme() {
-  const savedTheme = localStorage.getItem("zen-theme");
+  try {
+    const savedTheme = localStorage.getItem("zen-theme");
 
-  if (savedTheme === "dark" || savedTheme === "light") {
-    return savedTheme;
+    if (savedTheme === "dark" || savedTheme === "light") {
+      return savedTheme;
+    }
+  } catch {
+    // Storage blocked: use default theme
   }
 
   return "light";
@@ -20,7 +25,11 @@ export function ThemeProvider({ children }) {
 
     document.documentElement.style.colorScheme = theme;
 
-    localStorage.setItem("zen-theme", theme);
+    try {
+      localStorage.setItem("zen-theme", theme);
+    } catch {
+      // Ignore storage errors
+    }
   }, [theme]);
 
   const toggleTheme = () => {

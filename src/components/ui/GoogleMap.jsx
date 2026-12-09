@@ -187,6 +187,7 @@ export default function GoogleMap() {
           <iframe
             src={mapUrl}
             title="Zen Marketing LLC Google Maps Location"
+            sandbox="allow-scripts allow-same-origin allow-popups"
             className="
               block w-full
               h-[220px]
